@@ -1,0 +1,415 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="description" content="Psykie Games — an independent studio. First game in development: Dino Bounty, a 4-player co-op dinosaur hunting game built around bounty contracts, real weapons, and skills." />
+    <link rel="icon" href="data:," />
+    <title>Psykie Games</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #edf2e9;
+        --surface: #ffffff;
+        --surface-2: #dde8d8;
+        --ink: #16241b;
+        --ink-soft: #43544a;
+        --line: #c3d2bd;
+        --accent: #b95e04;
+        --accent-ink: #8f4802;
+        --teal: #0d6e5f;
+        --teal-deep: #0a3d33;
+        --chip-bg: #fdf3e0;
+        --chip-ink: #7c4a03;
+        --hero-scrim: rgba(7, 26, 19, 0.88);
+        --shadow: 0 10px 30px rgba(16, 42, 28, 0.14);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0b1510;
+          --surface: #142219;
+          --surface-2: #1b2f22;
+          --ink: #e9f2e4;
+          --ink-soft: #a9bfa9;
+          --line: #2c4634;
+          --accent: #f2a63b;
+          --accent-ink: #f6bc63;
+          --teal: #3ec9ae;
+          --teal-deep: #0a3d33;
+          --chip-bg: #3a2a10;
+          --chip-ink: #f6bc63;
+          --shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Barlow", system-ui, sans-serif;
+        font-size: 17px;
+        line-height: 1.55;
+      }
+      img { display: block; max-width: 100%; }
+      h1, h2, h3, .cond { font-family: "Barlow Condensed", "Barlow", sans-serif; }
+      .wrap { max-width: 1060px; margin: 0 auto; padding: 0 20px; }
+
+      /* ---------- Hero ---------- */
+      .hero { position: relative; background: #071a13; }
+      .hero img {
+        width: 100%; height: min(62vh, 560px); min-height: 340px;
+        object-fit: cover; object-position: center 38%;
+      }
+      .hero-shade {
+        position: absolute; inset: 0;
+        background: linear-gradient(to top, var(--hero-scrim) 0%, rgba(7,26,19,0.42) 34%, rgba(7,26,19,0) 62%);
+      }
+      .hero-text {
+        position: absolute; left: 0; right: 0; bottom: 0;
+        padding: 0 20px 26px;
+      }
+      .hero-inner { max-width: 1060px; margin: 0 auto; }
+      .hero h1 {
+        margin: 0; color: #f4f8ef;
+        font-size: clamp(56px, 11vw, 108px);
+        font-weight: 700; line-height: 0.92; letter-spacing: 0.01em;
+        text-transform: uppercase;
+      }
+      .hero h1 .thin { color: var(--accent); -webkit-text-fill-color: #f2a63b; color: #f2a63b; }
+      .hero p {
+        margin: 10px 0 0; color: #d9e8d2; max-width: 34em;
+        font-size: clamp(16px, 2.4vw, 20px);
+      }
+      .hero-meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+      .pill {
+        display: inline-flex; align-items: center; min-height: 32px;
+        padding: 4px 12px; border-radius: 999px;
+        background: rgba(10, 61, 51, 0.85); color: #bfe8d8;
+        border: 1px solid rgba(62, 201, 174, 0.55);
+        font-size: 13.5px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase;
+      }
+      .pill.amber { background: rgba(58, 42, 16, 0.9); color: #f6bc63; border-color: rgba(242, 166, 59, 0.6); }
+
+      /* ---------- Anchor nav ---------- */
+      .anchors {
+        position: sticky; top: 0; z-index: 5;
+        background: var(--bg); border-bottom: 1px solid var(--line);
+      }
+      .anchors .wrap { display: flex; flex-wrap: wrap; gap: 4px; padding-top: 6px; padding-bottom: 6px; }
+      .anchors a {
+        flex: 0 0 auto; display: inline-flex; align-items: center; min-height: 40px;
+        padding: 6px 14px; border-radius: 8px;
+        color: var(--ink); text-decoration: none; font-weight: 600; font-size: 15.5px;
+      }
+      .anchors a:hover, .anchors a:focus-visible { background: var(--surface-2); }
+
+      section { padding: 52px 0 8px; }
+      .kicker {
+        margin: 0 0 6px; color: var(--accent-ink);
+        font-family: "Barlow Condensed", sans-serif; font-weight: 600;
+        font-size: 17px; letter-spacing: 0.18em; text-transform: uppercase;
+      }
+      h2 { margin: 0 0 12px; font-size: clamp(34px, 5.5vw, 52px); font-weight: 700; line-height: 1.02; text-transform: uppercase; }
+      .lede { color: var(--ink-soft); max-width: 44em; margin: 0 0 22px; font-size: 18px; }
+
+      /* ---------- Featured game ---------- */
+      .game-card {
+        background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+        box-shadow: var(--shadow); overflow: hidden;
+      }
+      .game-card figure { margin: 0; }
+      .game-card figure img { width: 100%; height: auto; }
+      .game-body { padding: 24px 24px 28px; }
+      .game-title {
+        font-size: clamp(44px, 8vw, 76px); line-height: 0.95; margin: 0;
+        text-transform: uppercase; font-weight: 700;
+      }
+      .game-title span { color: var(--teal); }
+      .game-tag { font-size: 20px; font-weight: 600; margin: 8px 0 12px; }
+      .game-body p { color: var(--ink-soft); max-width: 46em; }
+      .fact-grid {
+        display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        gap: 12px; margin: 22px 0 4px;
+      }
+      .fact {
+        background: var(--surface-2); border-radius: 10px; padding: 14px 16px;
+      }
+      .fact b { display: block; font-family: "Barlow Condensed", sans-serif; font-size: 24px; font-weight: 700; line-height: 1.05; }
+      .fact span { font-size: 14px; color: var(--ink-soft); font-weight: 500; }
+      .callout {
+        margin-top: 20px; border: 1px dashed var(--accent); border-radius: 10px;
+        background: var(--chip-bg); color: var(--chip-ink); padding: 16px 18px;
+      }
+      .callout b { display: block; font-family: "Barlow Condensed", sans-serif; font-size: 20px; letter-spacing: 0.03em; text-transform: uppercase; margin-bottom: 4px; }
+      .callout p { margin: 0; color: inherit; font-size: 16px; }
+
+      /* ---------- Crew ---------- */
+      .crew-photo { border-radius: 14px; border: 1px solid var(--line); box-shadow: var(--shadow); width: 100%; height: auto; }
+      .crew-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0 14px; }
+      .crew-tabs button {
+        min-height: 44px; padding: 8px 18px; border-radius: 999px; cursor: pointer;
+        border: 1.5px solid var(--line); background: var(--surface); color: var(--ink);
+        font-family: "Barlow", sans-serif; font-size: 16px; font-weight: 600;
+      }
+      .crew-tabs button[aria-selected="true"] {
+        background: var(--teal-deep); border-color: var(--teal-deep); color: #eafaf3;
+      }
+      @media (prefers-color-scheme: dark) {
+        .crew-tabs button[aria-selected="true"] { background: var(--teal); border-color: var(--teal); color: #06231b; }
+      }
+      .crew-panel {
+        background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+        padding: 20px 22px;
+      }
+      .crew-panel h3 { margin: 0; font-size: 30px; font-weight: 700; text-transform: uppercase; }
+      .crew-panel h3 small { color: var(--accent-ink); font-size: 20px; letter-spacing: 0.06em; margin-left: 8px; }
+      .crew-panel p { color: var(--ink-soft); margin: 8px 0 0; max-width: 46em; }
+      .kit { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+      .kit span {
+        background: var(--surface-2); border-radius: 8px; padding: 6px 12px;
+        font-size: 14.5px; font-weight: 600;
+      }
+
+      /* ---------- Hunts / grounds ---------- */
+      .island-photo { border-radius: 14px; border: 1px solid var(--line); box-shadow: var(--shadow); width: 100%; height: auto; }
+      .levels { list-style: none; margin: 22px 0 0; padding: 0; display: grid; grid-template-columns: 1fr; gap: 10px; }
+      @media (min-width: 720px) { .levels { grid-template-columns: 1fr 1fr; } }
+      .levels li {
+        display: flex; gap: 14px; align-items: flex-start;
+        background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px;
+      }
+      .lvl-num {
+        flex: 0 0 auto; width: 44px; height: 44px; border-radius: 50%;
+        background: var(--teal-deep); color: #eafaf3;
+        display: flex; align-items: center; justify-content: center;
+        font-family: "Barlow Condensed", sans-serif; font-weight: 700; font-size: 20px;
+      }
+      .levels b { display: block; font-size: 17px; }
+      .levels span { color: var(--ink-soft); font-size: 15px; }
+
+      /* ---------- Roadmap ---------- */
+      .road { list-style: none; margin: 6px 0 0; padding: 0; }
+      .road li {
+        display: flex; gap: 14px; padding: 16px 2px; border-bottom: 1px solid var(--line); align-items: flex-start;
+      }
+      .road li:last-child { border-bottom: none; }
+      .dot {
+        flex: 0 0 auto; margin-top: 5px; width: 14px; height: 14px; border-radius: 50%;
+        border: 3px solid var(--teal); background: transparent;
+      }
+      .dot.now { background: var(--accent); border-color: var(--accent); }
+      .road b { display: block; font-size: 17.5px; }
+      .road p { margin: 2px 0 0; color: var(--ink-soft); }
+      .status {
+        margin-left: auto; flex: 0 0 auto; font-size: 13px; font-weight: 700;
+        letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent-ink);
+        padding-top: 4px;
+      }
+
+      footer {
+        margin-top: 60px; border-top: 1px solid var(--line);
+        padding: 26px 0 40px; color: var(--ink-soft); font-size: 15px;
+      }
+      footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 22px; justify-content: space-between; }
+      footer b { color: var(--ink); font-family: "Barlow Condensed", sans-serif; letter-spacing: 0.08em; text-transform: uppercase; font-size: 17px; }
+      @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+    </style>
+  </head>
+  <body>
+    <header class="hero">
+      <img src="assets/hero.webp" alt="Key art for Dino Bounty: four hunters with rifles face a triceratops and two raptors on a sunny island, a round visitor center behind them" />
+      <div class="hero-shade"></div>
+      <div class="hero-text">
+        <div class="hero-inner">
+          <h1>Psykie <span class="thin">Games</span></h1>
+          <p>An independent game studio building co-op games worth clocking in for — starting with Dino Bounty, a dinosaur hunting game where every contract pays out if you survive it.</p>
+          <div class="hero-meta">
+            <span class="pill amber">First game in development</span>
+            <span class="pill">Palm Harbor, Florida</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <nav class="anchors" aria-label="Page sections">
+      <div class="wrap">
+        <a href="#game">Dino Bounty</a>
+        <a href="#crew">The Crew</a>
+        <a href="#island">The Hunts</a>
+        <a href="#next">What's Next</a>
+      </div>
+    </nav>
+
+    <main>
+      <!-- Featured game -->
+      <section id="game">
+        <div class="wrap">
+          <p class="kicker">Featured Project</p>
+          <h2>Now in development</h2>
+          <div class="game-card">
+            <figure>
+              <img src="assets/island.webp" alt="The Dino Bounty hunting grounds from the helipad: paddocks, a river, a parasaurolophus herd and a stegosaurus below green hills" />
+            </figure>
+            <div class="game-body">
+              <h3 class="game-title">Dino <span>Bounty</span></h3>
+              <p class="game-tag">Pick a contract. Track it. Bring it down. Get paid.</p>
+              <p>
+                Dino Bounty is a four-player, same-screen co-op hunting game. There is no story campaign
+                to sit through — you pick a bounty contract from the board, build your loadout, and drop
+                into the hunting grounds. Track your target, work the terrain, and bring it down together.
+                Clean, fast hunts pay the best, and the bigger the dinosaur, the bigger the payout.
+              </p>
+              <p>
+                <strong>The setup is simple:</strong> the island sits beside a wormhole that keeps pulling
+                dinosaurs through from every era. That is why the board never empties — clear one contract,
+                and something new has already come through to take its place. You work for
+                <strong>Rift Response Group</strong>, the company contracted to deal with whatever comes
+                through — they post the bounties, you do the hunting.
+              </p>
+              <p>
+                This is a hunting game, not a rescue job: real guns, a growing arsenal of rifles, shotguns,
+                and class weapons, and skills that change how every hunt plays. Apex contracts pay the most
+                for a reason — those targets hunt back.
+              </p>
+              <div class="fact-grid">
+                <div class="fact"><b>1–4 players</b><span>Same-screen co-op, bots fill empty slots</span></div>
+                <div class="fact"><b>Bounty contracts</b><span>Replayable hunts, not a story campaign</span></div>
+                <div class="fact"><b>Rift Response Group</b><span>Your employer — contracted to deal with the dinos</span></div>
+                <div class="fact"><b>Real arsenal</b><span>Rifles, shotguns, and class weapons</span></div>
+                <div class="fact"><b>Skills &amp; loadouts</b><span>Every hunter plays differently</span></div>
+              </div>
+              <div class="callout">
+                <b>The bounty loop</b>
+                <p>
+                  Rift Response Group posts the contracts — you check the board, pick your payday, gear up,
+                  and hunt. Finish the contract to cash in and unlock heavier weapons and tougher targets —
+                  then take on the next contract with a better loadout and a greedier price on its head.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Crew -->
+      <section id="crew">
+        <div class="wrap">
+          <p class="kicker">The Crew</p>
+          <h2>Four hunters, four loadouts</h2>
+          <p class="lede">The same four characters, recast as a Rift Response Group hunting crew. Every hunter brings different weapons, skills, and support — no two roles play alike. Tap a name to see their kit.</p>
+          <img class="crew-photo" src="assets/crew.webp" alt="The Dino Bounty crew in a jungle clearing: Voss the tracker, Rourke the heavy, Ibarra the engineer with his turret, and Marlowe the medic" />
+          <div class="crew-tabs" role="tablist" aria-label="Crew members">
+            <button role="tab" aria-selected="true" data-crew="voss">Voss · Tracker</button>
+            <button role="tab" aria-selected="false" data-crew="rourke">Rourke · Heavy</button>
+            <button role="tab" aria-selected="false" data-crew="ibarra">Ibarra · Engineer</button>
+            <button role="tab" aria-selected="false" data-crew="marlowe">Marlowe · Medic</button>
+          </div>
+          <div class="crew-panel" role="tabpanel" id="crewPanel" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <!-- Hunts -->
+      <section id="island">
+        <div class="wrap">
+          <p class="kicker">The Hunts</p>
+          <h2>Pick your payday</h2>
+          <p class="lede">No campaign trail to follow — just a board of Rift Response Group contracts across the island's hunting grounds. The wormhole keeps feeding new arrivals onto the island, so each contract mixes a different target, terrain, and payout, and the crew chooses its own risk.</p>
+          <ol class="levels">
+            <li><span class="lvl-num">1</span><div><b>First Contracts</b><span>Compys and dilophosaurus on the paths — small targets, steady money while you learn the grounds.</span></div></li>
+            <li><span class="lvl-num">2</span><div><b>Pack Hunts</b><span>Raptors hunt in packs, and now so do you. Watch the flanks and don't get surrounded.</span></div></li>
+            <li><span class="lvl-num">3</span><div><b>River Grounds</b><span>Track targets through the river paddocks — open sightlines, wet cover, nowhere to hide.</span></div></li>
+            <li><span class="lvl-num">4</span><div><b>The Quarry</b><span>Big game cornered in tight rock. High payout, short distances, no room for a missed shot.</span></div></li>
+            <li><span class="lvl-num">5</span><div><b>Stampede Defense</b><span>Hold your ground when a herd breaks loose mid-hunt. Stay standing, keep firing.</span></div></li>
+            <li><span class="lvl-num">6</span><div><b>Apex Contracts</b><span>The top of the board: the largest, meanest targets on the island — and the paychecks to match.</span></div></li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- What's next -->
+      <section id="next">
+        <div class="wrap">
+          <p class="kicker">The Studio</p>
+          <h2>What's next</h2>
+          <p class="lede">
+            Psykie Games is a one-person independent studio. Dino Bounty is its first commercial title:
+            it takes the co-op dinosaur formula proven in a friends-and-family prototype and rebuilds it
+            as an original hunting game built to sell — polished gameplay, enemies, weapons, and skills first.
+          </p>
+          <ul class="road">
+            <li>
+              <span class="dot now"></span>
+              <div><b>Prototype the bounty loop</b><p>Contract board, tracking, the hunt, and the payout — the core loop playable end to end first.</p></div>
+              <span class="status">In progress</span>
+            </li>
+            <li>
+              <span class="dot"></span>
+              <div><b>Weapons &amp; skills pass</b><p>Rifles, shotguns, traps, and deployables, plus a distinct skill set for each of the four hunters.</p></div>
+              <span class="status">Next</span>
+            </li>
+            <li>
+              <span class="dot"></span>
+              <div><b>Friends-and-family playtests</b><p>Hunts live with the people the co-op formula was made for. Their feedback sets the fix list.</p></div>
+              <span class="status">Planned</span>
+            </li>
+            <li>
+              <span class="dot"></span>
+              <div><b>More games after that</b><p>Dino Bounty is the first title, not the only one. psykiegames.com is registered and waiting for all of it.</p></div>
+              <span class="status">Planned</span>
+            </li>
+          </ul>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap">
+        <span><b>Psykie Games</b> &nbsp;·&nbsp; Independent games, made in Florida</span>
+        <span>© 2026 Psykie Games · psykiegames.com</span>
+      </div>
+    </footer>
+
+    <script>
+      var CREW = {
+        voss: {
+          name: "Voss", role: "Tracker",
+          bio: "A scientist by training and the crew's tracker by trade — she knows dinosaur anatomy cold, which means she knows exactly where a shot counts. Precise, prepared, and usually the first to spot the target.",
+          kit: ["Weak-Point Scanner", "Tracking Lure", "Marked-target damage bonus"]
+        },
+        rourke: {
+          name: "Rourke", role: "Heavy",
+          bio: "The former security lead is now the front line: the heaviest weapons, the most health, and the job of keeping the target's attention while everyone else shoots. Calm when it hits the fan — mostly.",
+          kit: ["Heavy weapons handling", "Thunderclap", "125 HP"]
+        },
+        ibarra: {
+          name: "Ibarra", role: "Engineer",
+          bio: "Cheerful under pressure and fastest hands on the crew. His traps and deployables turn open ground into a kill zone — if a hunt needs a perimeter, Ibarra builds it.",
+          kit: ["Sentry Turret", "Shock Traps & Fence Posts", "Fastest deploy speed"]
+        },
+        marlowe: {
+          name: "Marlowe", role: "Medic",
+          bio: "The vet turned combat medic: endlessly patient with animals on a table, noticeably less so with people — Voss being the one human whose competence she trusts. She keeps the crew standing so the hunt can finish.",
+          kit: ["Map-wide team heal", "Channel revives restore 75%", "Second Wind"]
+        }
+      };
+      var panel = document.getElementById("crewPanel");
+      var tabs = document.querySelectorAll(".crew-tabs button");
+      function showCrew(key) {
+        var c = CREW[key];
+        if (!c) return;
+        var kitHtml = c.kit.map(function (k) { return "<span>" + k + "</span>"; }).join("");
+        panel.innerHTML = "<h3>" + c.name + "<small>" + c.role + "</small></h3><p>" + c.bio + "</p><div class=\"kit\">" + kitHtml + "</div>";
+        tabs.forEach(function (t) { t.setAttribute("aria-selected", t.getAttribute("data-crew") === key ? "true" : "false"); });
+      }
+      tabs.forEach(function (t) {
+        t.addEventListener("click", function () { showCrew(t.getAttribute("data-crew")); });
+      });
+      showCrew("voss");
+    </script>
+  </body>
+</html>
